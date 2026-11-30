@@ -8,7 +8,7 @@
     - `MetricsVisitor` now reuses the native style detector; no new runtime dependencies and no scoring changes.
     - Added parser/validator/CLI tests and bumped to `1.20.0`.
 - **Quality**: 345 tests (90% coverage); `ruff` + `mypy` clean; self-analysis green with 10 LOW; Module Stability 54.1 · Maintainability 99.9 · Security 100.0.
-- **Release**: `v1.20.0` tag + GitHub release + PyPI pipeline.
+- **Release**: **v1.20.0 published** on GitHub and PyPI (CI `publish-pypi`) on 2026-11-29.
 
 ## [2026-11-05] Release v1.19.3 — Canonical CLI Entry Point
 - **Achievement**: Consolidated the CLI on `analyzer.main:main`, removed the duplicated `analyzer.cli.main`, and added `python -m analyzer`.

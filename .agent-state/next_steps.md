@@ -5,8 +5,7 @@
 Started with a validated baseline (318 tests, 89.44%, 53.9) and implemented the
 approved `docs validate` phase 1: native Google/NumPy/Sphinx parser, Args/
 Returns/Raises validator, `--strict`/`--json`, and `MetricsVisitor` style reuse.
-Added 27 tests (345 total, 89.8% coverage), bumped to 1.20.0 and prepared the
-release. Fase 2 (`--fix`, baseline, `# noqa`, types) remains pending.
+Added 27 tests (345 total, 89.8% coverage), bumped to 1.20.0 and released it. Fase 2 (`--fix`, baseline, `# noqa`, types) remains pending.
 
 ## Session 2026-11-02 — `session_init_validation` (no code changes)
 
@@ -42,7 +41,7 @@ adapters, shipped the `security --json` contract, and released two minor version
 
 ## How to Resume
 1. Run `/start-session`.
-2. **v1.20.0** is prepared; push the release commit/tag and publish the GitHub release to trigger PyPI.
+2. Nothing pending on the release — **v1.20.0** is live on PyPI and GitHub.
 3. Read `docs/maintenance/session_2026-10-25_ignore_aware_analysis.md` for the full
    session record.
 
