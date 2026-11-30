@@ -1,9 +1,9 @@
 """AST visitor for docstring and metrics collection."""
 
 import ast
-import re
 from typing import Any
 
+from ..docstrings.parser import detect_style
 from ..utils.ast_utils import calculate_complexity
 from .base import BaseVisitor
 
@@ -134,12 +134,9 @@ class MetricsVisitor(BaseVisitor):
         """
         if not doc:
             return
-        # Google: Args: or Returns: or Raises: as headers
-        if re.search(r"\n\s*(Args|Returns|Raises|Yields):\s*\n", doc):
-            self.docstring_styles.append("Google")
-        # NumPy: Underlined headers
-        elif re.search(r"\n(Parameters|Returns|Raises|Yields)\n\s*-{3,}", doc):
-            self.docstring_styles.append("NumPy")
+        style = {"google": "Google", "numpy": "NumPy", "sphinx": "Sphinx"}.get(detect_style(doc))
+        if style:
+            self.docstring_styles.append(style)
 
     def _check_docstring_and_metrics(self, node: ast.AST) -> None:
         """Checks docstrings and collects metrics.

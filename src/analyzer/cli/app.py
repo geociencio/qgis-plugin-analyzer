@@ -8,6 +8,7 @@ from ..utils import logger, setup_logger
 from .base import BaseCommand
 from .commands import (
     AnalyzeCommand,
+    DocsCommand,
     FixCommand,
     GraphCommand,
     InitCommand,
@@ -37,6 +38,7 @@ class CLIApp:
         """
         command_classes: list[type[BaseCommand]] = [
             AnalyzeCommand,
+            DocsCommand,
             SecurityCommand,
             FixCommand,
             GraphCommand,

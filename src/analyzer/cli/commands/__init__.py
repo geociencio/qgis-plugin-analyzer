@@ -1,6 +1,7 @@
 """CLI commands package."""
 
 from .analyze import AnalyzeCommand
+from .docs import DocsCommand
 from .fix import FixCommand
 from .graph import GraphCommand
 from .init import InitCommand
@@ -12,6 +13,7 @@ from .version import VersionCommand
 
 __all__ = [
     "AnalyzeCommand",
+    "DocsCommand",
     "SecurityCommand",
     "FixCommand",
     "GraphCommand",
