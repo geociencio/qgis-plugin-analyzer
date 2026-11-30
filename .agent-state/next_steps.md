@@ -1,4 +1,4 @@
-# Next Steps — Handover (2026-11-30, v1.21.0)
+# Next Steps — Handover (2026-11-30, v1.21.1)
 
 ## Session 2026-11-30 — `docs_validate_phase2`
 
@@ -19,13 +19,13 @@ the other docstring tools. No work is pending on the release line.
   - `# noqa: DOCSTRING_*` on definition or docstring closing line.
   - `DOCSTRING` profile config and `--profile`.
   - Additive JSON `baseline_ignored` / `noqa_ignored`.
-- 364 tests, 90.09% coverage, 37 framework tests.
+- 365 tests, 90% coverage, 37 framework tests; v1.21.1 fixes issue #2.
 - `ruff`, `mypy`, self-analysis (`--max-cc 15`) and release gates green.
 - GitHub + PyPI: **v1.21.0**.
 
 ### How to Resume
 1. Run `/start-session`.
-2. Read `docs/maintenance/session_2026-11-30_docs_validate_phase2.md`.
+2. Read `docs/maintenance/session_2026-11-30_docs_validate_phase2.md` and `docs/releases/notes/v1.21.1.md`.
 3. If continuing the docs work, create the **phase 3** plan; do not reopen
    phase 2.
 

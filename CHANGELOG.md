@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-11-30
+
+### Fixed
+- `docs validate` baselines now normalize `section`/`expected` nulls to empty strings on load and write empty strings in generated JSON. Entries for `DOCSTRING_MISSING`, `DOCSTRING_MISSING_RETURN` and `DOCSTRING_MISSING_YIELD` are suppressed correctly instead of comparing `"None"` with `""` (issue #2).
 ## [1.21.0] - 2026-11-29
 
 ### Added
