@@ -8,7 +8,7 @@
     - Stable JSON baseline and additive `baseline_ignored`/`noqa_ignored` counters.
     - Added phase 2 tests and bumped to `1.21.0`.
 - **Quality**: 364 tests (90% coverage); `ruff` + `mypy` clean; self-analysis green with 10 LOW; Module Stability 53.8 · Maintainability 99.9 · Security 100.0.
-- **Release**: `v1.21.0` tag + GitHub release + PyPI pipeline.
+- **Release**: **v1.21.0 published** on GitHub and PyPI (CI `publish-pypi`) on 2026-11-29.
 
 ## [2026-11-29] Release v1.20.0 — Native Docstring Validation
 - **Achievement**: Added `docs validate` with native Google/NumPy/Sphinx parsing and structural Args/Returns/Raises checks.
