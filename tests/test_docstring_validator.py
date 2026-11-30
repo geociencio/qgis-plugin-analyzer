@@ -9,7 +9,8 @@ from analyzer.docstrings.validator import validate_tree
 
 def _validate(code: str, **kwargs):
     tree = ast.parse(textwrap.dedent(code))
-    return validate_tree(tree, "plugin.py", **kwargs)
+    findings, public_items, _ = validate_tree(tree, "plugin.py", **kwargs)
+    return findings, public_items
 
 
 def _codes(findings) -> set[str]:
@@ -98,7 +99,7 @@ class TestDocstringValidator(unittest.TestCase):
             '''
         )
 
-        self.assertIn("DOCSTRING_MISSING_RETURN", _codes(findings))
+        self.assertIn("DOCSTRING_MISSING_YIELD", _codes(findings))
 
     def test_missing_and_unknown_raises(self):
         findings, _ = _validate(

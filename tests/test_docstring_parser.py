@@ -30,6 +30,7 @@ class TestDocstringParser(unittest.TestCase):
 
         self.assertEqual(document.style, "google")
         self.assertEqual(set(_sections(doc)["args"]), {"first", "second"})
+        self.assertEqual(_sections(doc)["args"]["second"].type_hint, "int")
         self.assertIn("return", _sections(doc)["returns"])
         self.assertIn("ValueError", _sections(doc)["raises"])
 
@@ -56,6 +57,7 @@ class TestDocstringParser(unittest.TestCase):
 
         self.assertEqual(document.style, "numpy")
         self.assertEqual(set(_sections(doc)["args"]), {"value"})
+        self.assertEqual(_sections(doc)["args"]["value"].type_hint, "int")
         self.assertIn("ValueError", _sections(doc)["raises"])
 
     def test_sphinx_sections(self):
@@ -72,6 +74,7 @@ class TestDocstringParser(unittest.TestCase):
 
         self.assertEqual(document.style, "sphinx")
         self.assertEqual(set(_sections(doc)["args"]), {"value"})
+        self.assertEqual(_sections(doc)["args"]["value"].type_hint, "int")
         self.assertIn("return", _sections(doc)["returns"])
         self.assertIn("ValueError", _sections(doc)["raises"])
 

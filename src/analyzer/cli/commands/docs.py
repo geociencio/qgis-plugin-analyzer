@@ -32,14 +32,20 @@ class DocsCommand(BaseCommand):
         )
         validate.add_argument("project_path", nargs="?", default=".", help="File or project path")
         validate.add_argument(
+            "--profile",
+            default=None,
+            help="Configuration profile from pyproject.toml",
+        )
+        validate.add_argument(
             "--style",
             choices=["auto", "google", "numpy", "sphinx"],
-            default="auto",
-            help="Expected docstring style (default: auto)",
+            default=None,
+            help="Expected docstring style (default: profile or auto)",
         )
         validate.add_argument(
             "--strict",
-            action="store_true",
+            action=argparse.BooleanOptionalAction,
+            default=None,
             help="Exit with code 1 when any finding is reported",
         )
         validate.add_argument(
@@ -49,13 +55,57 @@ class DocsCommand(BaseCommand):
         )
         validate.add_argument(
             "--include-private",
-            action="store_true",
+            action=argparse.BooleanOptionalAction,
+            default=None,
             help="Validate private functions and methods",
         )
         validate.add_argument(
             "--skip-short-docstrings",
-            action="store_true",
+            action=argparse.BooleanOptionalAction,
+            default=None,
             help="Skip docstrings that only contain a summary",
+        )
+        validate.add_argument(
+            "--check-types",
+            action=argparse.BooleanOptionalAction,
+            default=None,
+            help="Compare documented types with signature annotations",
+        )
+        validate.add_argument(
+            "--check-asserts",
+            action=argparse.BooleanOptionalAction,
+            default=None,
+            help="Report undocumented AssertionError from assert statements",
+        )
+        validate.add_argument(
+            "--noqa",
+            action=argparse.BooleanOptionalAction,
+            default=None,
+            help="Honor inline '# noqa: DOCSTRING_*' comments",
+        )
+        validate.add_argument(
+            "--baseline",
+            default=None,
+            metavar="FILE",
+            help="Suppress findings present in a JSON baseline",
+        )
+        validate.add_argument(
+            "--generate-baseline",
+            action="store_true",
+            help="Write current findings to --baseline and exit",
+        )
+        validate.add_argument(
+            "--auto-regenerate-baseline",
+            action=argparse.BooleanOptionalAction,
+            default=None,
+            help="Remove fixed entries from the baseline",
+        )
+        validate.add_argument(
+            "--ignore-code",
+            action="append",
+            default=None,
+            metavar="CODE",
+            help="Ignore a DOCSTRING_* code (repeatable)",
         )
         validate.add_argument(
             "--exclude",

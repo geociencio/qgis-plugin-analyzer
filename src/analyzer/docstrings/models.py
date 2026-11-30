@@ -7,30 +7,33 @@ from typing import Any
 
 
 @dataclass(frozen=True)
+class DocstringEntry:
+    """One documented name/type/description."""
+
+    name: str
+    type_hint: str | None = None
+    description: str = ""
+
+
+@dataclass(frozen=True)
 class DocstringSection:
     """One parsed docstring section.
 
     Args:
         kind: Normalized section kind (``args``, ``returns``, ``yields`` or
             ``raises``).
-        entries: Mapping of documented name to its description/type.
+        entries: Mapping of documented name to its structured entry.
         line: One-based line within the docstring.
     """
 
     kind: str
-    entries: dict[str, str] = field(default_factory=dict)
+    entries: dict[str, DocstringEntry] = field(default_factory=dict)
     line: int = 0
 
 
 @dataclass(frozen=True)
 class DocstringDocument:
-    """A parsed docstring.
-
-    Args:
-        style: ``google``, ``numpy``, ``sphinx`` or ``unknown``.
-        summary: Short summary before the first section.
-        sections: Parsed sections in source order.
-    """
+    """A parsed docstring."""
 
     style: str
     summary: str
@@ -39,19 +42,7 @@ class DocstringDocument:
 
 @dataclass(frozen=True)
 class DocstringFinding:
-    """One structural docstring finding.
-
-    Args:
-        file: Project-relative file path.
-        line: Source line of the function/class.
-        symbol: Qualified symbol name.
-        code: Stable ``DOCSTRING_*`` code.
-        severity: ``error`` or ``warning``.
-        message: Human-readable explanation.
-        section: Related docstring section, if any.
-        expected: Expected name/type, if applicable.
-        found: Found name/type, if applicable.
-    """
+    """One structural docstring finding."""
 
     file: str
     line: int
@@ -62,6 +53,7 @@ class DocstringFinding:
     section: str | None = None
     expected: str | None = None
     found: str | None = None
+    end_line: int | None = None
 
     def as_dict(self) -> dict[str, Any]:
         """Return a JSON-serializable representation."""
@@ -76,3 +68,13 @@ class DocstringFinding:
             "expected": self.expected,
             "found": self.found,
         }
+
+    def baseline_key(self) -> tuple[str, str, str, str, str]:
+        """Return the stable key used by baseline filtering."""
+        return (
+            self.file,
+            self.symbol,
+            self.code,
+            self.section or "",
+            self.expected or "",
+        )
