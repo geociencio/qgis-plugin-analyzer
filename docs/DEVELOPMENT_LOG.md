@@ -1,5 +1,15 @@
 # Development Log
 
+## [2026-11-30] Session Close — `docs_validate_phase2`
+- **Achievement**: Closed the docstring-validation phase 2 session with v1.21.0 live and a clean handover.
+- **Changes**:
+    - Session record: `docs/maintenance/session_2026-11-30_docs_validate_phase2.md`.
+    - Archived `next_steps` to `.agent-state/history/next_steps/next_steps_2026-11-30.md`.
+    - Added three lessons: package shadowing, tri-state argparse/profile precedence, metrics as source of truth.
+    - Final verification: 364 tests, 90.09% coverage, 37 framework tests.
+- **Quality**: 364 tests; `ruff` + `mypy` clean; self-analysis green with 10 LOW; Module Stability 53.8 · Maintainability 99.9 · Security 100.0.
+- **Release**: none — v1.21.0 remains the latest on GitHub and PyPI.
+
 ## [2026-11-29] Release v1.21.0 — Docstring Validation Phase 2
 - **Achievement**: Added type-hint comparison, yields/assert rules, baseline, `# noqa`, property handling and `DOCSTRING` profile config.
 - **Changes**:

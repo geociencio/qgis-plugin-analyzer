@@ -15,6 +15,38 @@ See `.agent/memory/memory_policy.md` for the full policy.
 lessons:
 
   # --- ACTIVE LESSONS (< 90 days or not yet in a SKILL.md) ---
+  - date: '2026-11-30'
+    category: ARCHITECTURE
+    topic: A new package can shadow an existing module
+    lesson: >-
+      Creating `src/analyzer/validators/` silently shadowed the existing
+      `src/analyzer/validators.py`, breaking qgis_checks imports until the
+      package was renamed to `docstrings/`. Python resolution prefers the
+      package directory and mypy reports the missing attributes only later.
+    action: >-
+      Before creating a package, run `find src/analyzer -maxdepth 1 -name '<name>*'`
+      and choose a non-colliding name; run mypy immediately after adding the package.
+  - date: '2026-11-30'
+    category: TOOLING
+    topic: argparse BooleanOptionalAction with None enables profile precedence
+    lesson: >-
+      Using `BooleanOptionalAction` with `default=None` for docs flags lets the
+      handler distinguish "not passed" from an explicit `--no-*`, so profile
+      values can fill only the omitted options.
+    action: >-
+      Use `default=None` + BooleanOptionalAction for tri-state CLI flags that
+      have profile defaults; resolve with a single CLI > profile > default helper.
+  - date: '2026-11-30'
+    category: TOOLING
+    topic: Trust agent_metrics quality over a single local analyze run
+    lesson: >-
+      A direct self-analysis printed quality 53.7/53.8 while
+      `scripts/sync_metrics.py` recorded 54.1/53.8 for the same tree; docs using
+      the local number failed `metrics validate`. The metrics file is the source
+      of truth for docs.
+    action: >-
+      After `sync_metrics.py`, read `agent_metrics.json` for the quality score
+      and run `forge.py metrics validate` before editing release docs.
   - date: '2026-11-02'
     category: TOOLING
     topic: agent_metrics last_session is not refreshed by sync_metrics.py

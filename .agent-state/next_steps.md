@@ -1,85 +1,56 @@
-# Next Steps — Handover (2026-11-29, v1.21.0)
+# Next Steps — Handover (2026-11-30, v1.21.0)
 
-## Session 2026-11-29 — Docstring validation phase 2 + v1.21.0
+## Session 2026-11-30 — `docs_validate_phase2`
 
-Started with a validated baseline (318 tests, 89.44%, 53.9) and implemented the
-approved `docs validate` phase 1: native Google/NumPy/Sphinx parser, Args/
-Returns/Raises validator, `--strict`/`--json`, and `MetricsVisitor` style reuse.
-Added 19 tests (364 total, 90% coverage), bumped to 1.21.0 and released it. Fase 2 (`--fix`, baseline, `# noqa`, types) remains pending.
-
-## Session 2026-11-02 — `session_init_validation` (no code changes)
-
-`/start-session` revalidated the post-v1.19.2 state: submodule synced, `ruff`
-clean, 313/313 tests (89.49% coverage), self-analysis 10 LOW (max CC 13), 37
-framework tests. `scripts/sync_metrics.py` refreshed the 2026-11-02 entry and
-this close rotated `last_session` (the old block still pointed at 2026-10-26/283
-tests). Only `.agent-state/` bookkeeping changed; release line unchanged.
-
-## Session Summary (topics: `portal_gate` · `ignore_aware_analysis` · `distribution_boundary` · `signal_connections` · `release_v1.19.3`)
-
-Completed the portal-gate integration, fixed the real Bandit/detect-secrets/Flake8
-adapters, shipped the `security --json` contract, and released two minor versions:
-**v1.17.0** (portal gate) and **v1.18.0** (ignore-aware analysis).
+Completed and released `docs validate` phase 2 after analysing pydoclint and
+the other docstring tools. No work is pending on the release line.
 
 ### Completed
-- [x] **v1.17.0** — Flake8 adapter, real security tools, `security --json`, portal
-  profile, five `METADATA_*` rules, 25 MB source-tree informational rule; GitHub + PyPI.
-- [x] **v1.18.0** — ordered `.gitignore`/`.qgisignore`/`.analyzerignore` matcher with
-  `!` negation, `--exclude` on `analyze`/`security`/`fix`, `--scope` on `analyze`,
-  default `docs/`/`tests/` exclusions; GitHub + PyPI.
-- [x] **v1.18.1** — distribution boundary fix: wheel only `analyzer/*` + `.dist-info`,
-  sdist only tool source + install metadata; **released on GitHub + PyPI** (CI `publish-pypi`).
-- [x] **v1.19.0** — per-connection `SIGNAL_LEAK` resolver, `--signals`, opt-in `emit`, JSON contract; **released on GitHub + PyPI** (CI `publish-pypi`).
-- [x] Issue #1 regression fixes; **released in v1.19.1** on GitHub + PyPI (CI `publish-pypi`).
-- [x] Issue #1 follow-ups R4–R6 (+R3 addWidget hints); **released in v1.19.2** on GitHub + PyPI.
-- [x] v1.19.3 — single CLI entry point (`analyzer.main:main`), `python -m analyzer`; **released in v1.19.3** on GitHub + PyPI.
-- [x] Real-tool fixes: `flake8_json_reporter` detection and detect-secrets project cwd;
-  verified against the installed `[portal]` extras.
-- [x] README, `COMMANDS_GUIDE.md`, CHANGELOG, release notes, `GITHUB_RELEASE_*`, and
-  development log updated; `agent_metrics.json` synced (313 tests, 53.9/99.9/100).
-- [x] Release pipeline verified: tag → draft release → published release → CI PyPI job.
+- Native phase 1 (`docs validate`, Args/Returns/Raises, Google/NumPy/Sphinx,
+  JSON/strict) released as **v1.20.0**.
+- Phase 2 released as **v1.21.0**:
+  - `DocstringEntry` with name/type/description.
+  - `--check-types` (off by default) with `Optional[T]`/`T | None` normalization.
+  - `DOCSTRING_MISSING_YIELD` / `DOCSTRING_UNKNOWN_YIELD`.
+  - `DOCSTRING_ASSERT_RAISES` (warning by default).
+  - `@property`/`@setter`/`@deleter` do not require `Returns`.
+  - JSON baseline (`--baseline`, `--generate-baseline`,
+    `--auto-regenerate-baseline`).
+  - `# noqa: DOCSTRING_*` on definition or docstring closing line.
+  - `DOCSTRING` profile config and `--profile`.
+  - Additive JSON `baseline_ignored` / `noqa_ignored`.
+- 364 tests, 90.09% coverage, 37 framework tests.
+- `ruff`, `mypy`, self-analysis (`--max-cc 15`) and release gates green.
+- GitHub + PyPI: **v1.21.0**.
 
-## How to Resume
+### How to Resume
 1. Run `/start-session`.
-2. Nothing pending on the release — **v1.21.0** is live on PyPI and GitHub.
-3. Read `docs/maintenance/session_2026-10-25_ignore_aware_analysis.md` for the full
-   session record.
+2. Read `docs/maintenance/session_2026-11-30_docs_validate_phase2.md`.
+3. If continuing the docs work, create the **phase 3** plan; do not reopen
+   phase 2.
 
 ## Remaining / Next
-- [x] **v1.20.0** — native `docs validate` phase 1 (Args/Returns/Raises,
-  Google/NumPy/Sphinx, JSON/strict, no `--fix`); release prepared.
-- [ ] **P2**: JSON schema snapshots, a CI job with the real `[portal]` extras, and
-  `flake8_config` wiring (see `docs/research/upstream_gate_integration.md`).
-- [ ] **Optional**: decompose the two core classes to clear the last 10 LOW findings
-  (`SPAGHETTI_CODE`, `GOD_OBJECT`) — higher risk.
+- [ ] **Phase 3 (docs validate)**: `--fix`/`format-docstring`, class attributes,
+  stubs `.pyi`, optional `pydoclint` backend.
+- [ ] **P2**: JSON schema snapshots, a CI job with the real `[portal]` extras,
+  and `flake8_config` wiring.
+- [ ] **Optional**: decompose the two core classes to clear the last 10 LOW
+  findings (`SPAGHETTI_CODE` 8, `GOD_OBJECT` 2).
 - [ ] **Optional**: unify `CompositeVisitor._active_visitors` with `SCOPE_RULES`.
-- [ ] **Upstream framework follow-ups** (not blocking this repo):
-  - make the framework test suite self-contained (2 consumer-coupled tests keep its CI
-    red in a standalone checkout);
-  - fix `forge.py metrics report` on `task_completion_rate: None`;
-  - complete the structural checklist (5/9 skills, 7/14 workflows);
-  - resolve the `pre-commit` wording and document `version_bump_command`.
 
-## 🐛 Known Issues
-
-**None blocking** — 364 tests passing; `ruff check` + `mypy src/` clean; self-analysis
-`--max-cc 15` green (max func CC 13); self-run issues are 10 LOW
-(`SPAGHETTI_CODE` 8, `GOD_OBJECT` 2).
+## Known Issues
+None blocking. `docs validate` is informational by default; `--strict` exits 1.
+Type comparison is textual/normalized, not import-resolving.
 
 ## Technical Debt
-- [ ] Coverage: keep incremental gains (CI floor 80%; currently 89.8%).
-- [ ] Optional core-class decomposition (see Remaining / Next).
+- Coverage: keep incremental gains (CI floor 80%; currently 90.09%).
+- Optional core-class decomposition.
 
 ## Watch-outs
-- **Ignore precedence**: defaults → `.gitignore` → `.qgisignore` → `.analyzerignore` →
-  profile/CLI; last match wins. Use `--exclude '!docs/'` to restore a default exclusion.
-- **External tools still scan the tree**: Bandit/detect-secrets/Flake8 run over the
-  project, but their findings are filtered through the matcher before reporting.
-- **JSON contract**: `schema`/`schema_version` stay `1`; new fields are additive.
-  `security --json` uses `portal_severity` (`critical`/`warning`/`info`); the native
-  `project_context.json` keeps `high`/`medium`/`low` for backward compatibility.
-- **Cache**: the signature covers analyzer version + source fingerprint + resolved
-  project path + effective config; `--no-cache` is the escape hatch.
-- **Release pipeline**: `.github/workflows/release.yml` creates a draft on tag push and
-  publishes to PyPI when the release is published. Push tags over HTTPS if SSH config
-  permissions block `git@github.com`.
+- **Phase 1/2 contract**: `schema_version` stays 1; JSON additions are additive.
+- **`--check-types`** is opt-in; do not make it default without a migration note.
+- **Baseline keys** are file + symbol + code + section + expected (no line).
+- **`# noqa`** supports definition and docstring closing lines only.
+- **`--fix`** belongs to phase 3; pydoclint also separates validation from
+  `format-docstring`.
+- **Release pipeline**: tag → draft → publish → PyPI (`publish-pypi`).

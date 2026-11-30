@@ -1,274 +1,304 @@
 {
-  "version": "1.0",
-  "project": "qgis-plugin-analyzer",
-  "sessions": [
-    {
-      "date": "2026-05-25",
-      "session": "gen5_to_gen6_upgrade",
-      "scores": {
-        "stability": 55.1,
-        "maintainability": 77.0,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 87,
-        "total": 87
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0
-      }
+    "version": "1.0",
+    "project": "qgis-plugin-analyzer",
+    "sessions": [
+        {
+            "date": "2026-05-25",
+            "session": "gen5_to_gen6_upgrade",
+            "scores": {
+                "stability": 55.1,
+                "maintainability": 77.0,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 87,
+                "total": 87
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 0
+            }
+        },
+        {
+            "date": "2026-09-14",
+            "session": "generalize_analyzer_v1.14.0",
+            "scores": {
+                "stability": 54.8,
+                "maintainability": 88.1,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 126,
+                "total": 126
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 0
+            }
+        },
+        {
+            "date": "2026-09-14",
+            "session": "output_contract_i18n",
+            "scores": {
+                "stability": 55.2,
+                "maintainability": 77.0,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 87,
+                "total": 87
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 0
+            }
+        },
+        {
+            "date": "2026-10-10",
+            "session": "sync_metrics_auto",
+            "scores": {
+                "stability": 54.0,
+                "maintainability": 86.7,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 192,
+                "total": 192
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 0
+            }
+        },
+        {
+            "date": "2026-10-11",
+            "session": "sync_metrics_auto",
+            "scores": {
+                "stability": 54.6,
+                "maintainability": 99.9,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 233,
+                "total": 233
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 10
+            }
+        },
+        {
+            "date": "2026-10-19",
+            "session": "sync_metrics_auto",
+            "scores": {
+                "stability": 54.6,
+                "maintainability": 99.9,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 233,
+                "total": 233
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 10
+            }
+        },
+        {
+            "date": "2026-10-25",
+            "session": "sync_metrics_auto",
+            "scores": {
+                "stability": 54.0,
+                "maintainability": 99.9,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 283,
+                "total": 283
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 10
+            }
+        },
+        {
+            "date": "2026-11-01",
+            "session": "sync_metrics_auto",
+            "scores": {
+                "stability": 53.5,
+                "maintainability": 99.9,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 313,
+                "total": 313
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 10
+            }
+        },
+        {
+            "date": "2026-11-02",
+            "session": "sync_metrics_auto",
+            "scores": {
+                "stability": 53.5,
+                "maintainability": 99.9,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 313,
+                "total": 313
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 10
+            }
+        },
+        {
+            "date": "2026-11-05",
+            "session": "sync_metrics_auto",
+            "scores": {
+                "stability": 53.9,
+                "maintainability": 99.9,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 318,
+                "total": 318
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 10
+            }
+        },
+        {
+            "date": "2026-11-29",
+            "session": "sync_metrics_auto",
+            "scores": {
+                "stability": 53.8,
+                "maintainability": 99.9,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 364,
+                "total": 364
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 10
+            }
+        },
+        {
+            "date": "2026-11-30",
+            "session": "sync_metrics_auto",
+            "scores": {
+                "stability": 53.8,
+                "maintainability": 99.9,
+                "security": 100.0
+            },
+            "tests": {
+                "pass": 364,
+                "total": 364
+            },
+            "issues": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 10
+            }
+        }
+    ],
+    "last_session": {
+        "date": "2026-11-30",
+        "topic": "docs_validate_phase2",
+        "tests_ok": 364,
+        "quality_score": 53.8,
+        "task_completion_rate": null,
+        "retries": 0,
+        "stop_conditions_triggered": 0,
+        "tasks": [],
+        "status": "SUCCESS"
     },
-    {
-      "date": "2026-09-14",
-      "session": "generalize_analyzer_v1.14.0",
-      "scores": {
-        "stability": 54.8,
-        "maintainability": 88.1,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 126,
-        "total": 126
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0
-      }
-    },
-    {
-      "date": "2026-09-14",
-      "session": "output_contract_i18n",
-      "scores": {
-        "stability": 55.2,
-        "maintainability": 77.0,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 87,
-        "total": 87
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0
-      }
-    },
-    {
-      "date": "2026-10-10",
-      "session": "sync_metrics_auto",
-      "scores": {
-        "stability": 54.0,
-        "maintainability": 86.7,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 192,
-        "total": 192
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 0
-      }
-    },
-    {
-      "date": "2026-10-11",
-      "session": "sync_metrics_auto",
-      "scores": {
-        "stability": 54.6,
-        "maintainability": 99.9,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 233,
-        "total": 233
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 10
-      }
-    },
-    {
-      "date": "2026-10-19",
-      "session": "sync_metrics_auto",
-      "scores": {
-        "stability": 54.6,
-        "maintainability": 99.9,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 233,
-        "total": 233
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 10
-      }
-    },
-    {
-      "date": "2026-10-25",
-      "session": "sync_metrics_auto",
-      "scores": {
-        "stability": 54.0,
-        "maintainability": 99.9,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 283,
-        "total": 283
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 10
-      }
-    },
-    {
-      "date": "2026-11-01",
-      "session": "sync_metrics_auto",
-      "scores": {
-        "stability": 53.5,
-        "maintainability": 99.9,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 313,
-        "total": 313
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 10
-      }
-    },
-    {
-      "date": "2026-11-02",
-      "session": "sync_metrics_auto",
-      "scores": {
-        "stability": 53.5,
-        "maintainability": 99.9,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 313,
-        "total": 313
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 10
-      }
-    },
-    {
-      "date": "2026-11-05",
-      "session": "sync_metrics_auto",
-      "scores": {
-        "stability": 53.9,
-        "maintainability": 99.9,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 318,
-        "total": 318
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 10
-      }
-    },
-    {
-      "date": "2026-11-29",
-      "session": "sync_metrics_auto",
-      "scores": {
-        "stability": 53.8,
-        "maintainability": 99.9,
-        "security": 100.0
-      },
-      "tests": {
-        "pass": 364,
-        "total": 364
-      },
-      "issues": {
-        "critical": 0,
-        "high": 0,
-        "medium": 0,
-        "low": 10
-      }
+    "history": [
+        {
+            "date": "2026-11-02",
+            "tests_ok": 313,
+            "quality_score": 53.5,
+            "task_completion_rate": null,
+            "retries": 0,
+            "stop_conditions_triggered": 0,
+            "tasks": [],
+            "status": "SUCCESS",
+            "session": "session_init_validation"
+        },
+        {
+            "date": "2026-10-26",
+            "tests_ok": 283,
+            "quality_score": 54.0,
+            "task_completion_rate": null,
+            "retries": 0,
+            "stop_conditions_triggered": 0,
+            "tasks": [],
+            "status": "SUCCESS",
+            "session": "ignore_aware_analysis_v1.18.0"
+        },
+        {
+            "date": "2026-10-19",
+            "tests_ok": 233,
+            "quality_score": 54.6,
+            "task_completion_rate": 1.0,
+            "retries": 0,
+            "stop_conditions_triggered": 0,
+            "tasks": [],
+            "status": "SUCCESS",
+            "session": "agentic_forge_v1.4.2"
+        },
+        {
+            "date": "2026-10-11",
+            "tests_ok": null,
+            "quality_score": null,
+            "task_completion_rate": 1.0,
+            "retries": 0,
+            "stop_conditions_triggered": 0,
+            "tasks": [],
+            "status": "SUCCESS",
+            "session": "deep_analysis_security_v1.15.1"
+        }
+    ],
+    "summary": {
+        "test_count": 364,
+        "tests_ok": 364,
+        "quality_score_latest": 53.8,
+        "maintainability_score": 99.9,
+        "security_score": 100.0,
+        "total_issues": 10,
+        "issue_breakdown": {
+            "SPAGHETTI_CODE": 8,
+            "GOD_OBJECT": 2
+        },
+        "i18n_issues_qgis_analyzer": 0
     }
-  ],
-  "last_session": {
-    "date": "2026-11-02",
-    "topic": "session_init_validation",
-    "tests_ok": 313,
-    "quality_score": 53.5,
-    "task_completion_rate": null,
-    "retries": 0,
-    "stop_conditions_triggered": 0,
-    "tasks": [],
-    "status": "SUCCESS"
-  },
-  "history": [
-    {
-      "date": "2026-10-26",
-      "tests_ok": 283,
-      "quality_score": 54.0,
-      "task_completion_rate": null,
-      "retries": 0,
-      "stop_conditions_triggered": 0,
-      "tasks": [],
-      "status": "SUCCESS",
-      "session": "ignore_aware_analysis_v1.18.0"
-    },
-    {
-      "date": "2026-10-19",
-      "tests_ok": 233,
-      "quality_score": 54.6,
-      "task_completion_rate": 1.0,
-      "retries": 0,
-      "stop_conditions_triggered": 0,
-      "tasks": [],
-      "status": "SUCCESS",
-      "session": "agentic_forge_v1.4.2"
-    },
-    {
-      "date": "2026-10-11",
-      "tests_ok": null,
-      "quality_score": null,
-      "task_completion_rate": 1.0,
-      "retries": 0,
-      "stop_conditions_triggered": 0,
-      "tasks": [],
-      "status": "SUCCESS",
-      "session": "deep_analysis_security_v1.15.1"
-    }
-  ],
-  "summary": {
-    "test_count": 364,
-    "tests_ok": 364,
-    "quality_score_latest": 53.8,
-    "maintainability_score": 99.9,
-    "security_score": 100.0,
-    "total_issues": 10,
-    "issue_breakdown": {
-      "SPAGHETTI_CODE": 8,
-      "GOD_OBJECT": 2
-    },
-    "i18n_issues_qgis_analyzer": 0
-  }
 }
