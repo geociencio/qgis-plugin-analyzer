@@ -29,11 +29,11 @@ def load_baseline(path: Path) -> set[tuple[str, str, str, str, str]]:
             raise ValueError(f"Invalid baseline entry in {path}")
         keys.add(
             (
-                str(entry.get("file", "")),
-                str(entry.get("symbol", "")),
-                str(entry.get("code", "")),
-                str(entry.get("section", "")),
-                str(entry.get("expected", "")),
+                _text(entry.get("file")),
+                _text(entry.get("symbol")),
+                _text(entry.get("code")),
+                _text(entry.get("section")),
+                _text(entry.get("expected")),
             )
         )
     return keys
@@ -47,9 +47,9 @@ def write_baseline(path: Path, findings: list[DocstringFinding]) -> None:
             "file": finding.file,
             "symbol": finding.symbol,
             "code": finding.code,
-            "section": finding.section,
-            "expected": finding.expected,
-            "found": finding.found,
+            "section": finding.section or "",
+            "expected": finding.expected or "",
+            "found": finding.found or "",
         }
         for finding in sorted(findings, key=lambda item: item.baseline_key())
     ]
@@ -59,6 +59,11 @@ def write_baseline(path: Path, findings: list[DocstringFinding]) -> None:
         "entries": entries,
     }
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def _text(value: Any) -> str:
+    """Normalize JSON nulls to empty strings for stable keys."""
+    return "" if value is None else str(value)
 
 
 def filter_baseline(

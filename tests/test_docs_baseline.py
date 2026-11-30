@@ -70,6 +70,21 @@ class TestDocsBaseline(unittest.TestCase):
 
         self.assertEqual(intersection(old, current), {findings[0].baseline_key()})
 
+    def test_null_section_and_expected_round_trip(self):
+        self.path.write_text(
+            '"""Module."""\n\ndef undocumented() -> None:\n    return None\n',
+            encoding="utf-8",
+        )
+        findings = self._findings()
+        self.assertTrue(any(finding.section is None for finding in findings))
+        write_baseline(self.baseline, findings)
+
+        payload = json.loads(self.baseline.read_text(encoding="utf-8"))
+        self.assertTrue(all(entry["section"] == "" for entry in payload["entries"]))
+
+        kept, _ = filter_baseline(findings, load_baseline(self.baseline))
+        self.assertEqual(kept, [])
+
     def test_invalid_baseline(self):
         self.baseline.write_text(json.dumps({"schema": "wrong"}), encoding="utf-8")
 
