@@ -1,11 +1,11 @@
-# Next Steps — Handover (2026-11-29, v1.20.0)
+# Next Steps — Handover (2026-11-29, v1.21.0)
 
-## Session 2026-11-29 — Native `docs validate` + v1.20.0
+## Session 2026-11-29 — Docstring validation phase 2 + v1.21.0
 
 Started with a validated baseline (318 tests, 89.44%, 53.9) and implemented the
 approved `docs validate` phase 1: native Google/NumPy/Sphinx parser, Args/
 Returns/Raises validator, `--strict`/`--json`, and `MetricsVisitor` style reuse.
-Added 27 tests (345 total, 89.8% coverage), bumped to 1.20.0 and released it. Fase 2 (`--fix`, baseline, `# noqa`, types) remains pending.
+Added 19 tests (364 total, 90% coverage), bumped to 1.21.0 and prepared the release. Fase 2 (`--fix`, baseline, `# noqa`, types) remains pending.
 
 ## Session 2026-11-02 — `session_init_validation` (no code changes)
 
@@ -41,7 +41,7 @@ adapters, shipped the `security --json` contract, and released two minor version
 
 ## How to Resume
 1. Run `/start-session`.
-2. Nothing pending on the release — **v1.20.0** is live on PyPI and GitHub.
+2. **v1.21.0** is prepared; push the release commit/tag and publish the GitHub release to trigger PyPI.
 3. Read `docs/maintenance/session_2026-10-25_ignore_aware_analysis.md` for the full
    session record.
 
@@ -62,7 +62,7 @@ adapters, shipped the `security --json` contract, and released two minor version
 
 ## 🐛 Known Issues
 
-**None blocking** — 345 tests passing; `ruff check` + `mypy src/` clean; self-analysis
+**None blocking** — 364 tests passing; `ruff check` + `mypy src/` clean; self-analysis
 `--max-cc 15` green (max func CC 13); self-run issues are 10 LOW
 (`SPAGHETTI_CODE` 8, `GOD_OBJECT` 2).
 

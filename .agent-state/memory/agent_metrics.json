@@ -196,13 +196,13 @@
       "date": "2026-11-29",
       "session": "sync_metrics_auto",
       "scores": {
-        "stability": 54.1,
+        "stability": 53.8,
         "maintainability": 99.9,
         "security": 100.0
       },
       "tests": {
-        "pass": 345,
-        "total": 345
+        "pass": 364,
+        "total": 364
       },
       "issues": {
         "critical": 0,
@@ -259,9 +259,9 @@
     }
   ],
   "summary": {
-    "test_count": 345,
-    "tests_ok": 345,
-    "quality_score_latest": 54.1,
+    "test_count": 364,
+    "tests_ok": 364,
+    "quality_score_latest": 53.8,
     "maintainability_score": 99.9,
     "security_score": 100.0,
     "total_issues": 10,

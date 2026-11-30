@@ -66,7 +66,7 @@ qgis-analyzer fix --dry-run [path]      # Preview without changes
 ### 1.2 `docs validate`
 
 **Priority**: P0 | **Effort**: 2-3 days
-**Status**: fase 1 implementada en v1.20.0 (Args/Returns/Raises, estilos, JSON/strict). `--fix` fase 2.
+**Status**: fase 1 v1.20.0 (Args/Returns/Raises, estilos, JSON/strict); fase 2 v1.21.0 (types, baseline, noqa, config). `--fix` fase 3.
 
 ```bash
 qgis-analyzer docs validate [path]              # Validates docstrings

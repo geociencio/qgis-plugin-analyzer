@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-11-29
+
+### Added
+- `docs validate --check-types` compares documented argument/return types with annotations, normalizing `Optional[T]`/`T | None` and `List`/`list`.
+- `DOCSTRING_MISSING_YIELD` / `DOCSTRING_UNKNOWN_YIELD` and `DOCSTRING_ASSERT_RAISES`.
+- `--baseline`, `--generate-baseline`, `--auto-regenerate-baseline` with a stable JSON baseline.
+- `# noqa: DOCSTRING_*` on the definition or docstring closing line.
+- `DOCSTRING` profile config (`style`, `strict`, type/assert/noqa flags, ignore lists, baseline) and `--profile`.
+- Additive `baseline_ignored` / `noqa_ignored` JSON counters.
+
+### Changed
+- Docstring entries now retain name, type and description separately.
+- `@property`/`@setter`/`@deleter` no longer require a `Returns` section.
+- `--check-types` remains off by default; `--check-asserts` is on by default.
+
+### Notes
+- `--fix`, class attributes and stubs remain phase 3.
+- `schema_version` stays 1; no scoring/`RULES.md` change.
 ## [1.20.0] - 2026-11-29
 
 ### Added

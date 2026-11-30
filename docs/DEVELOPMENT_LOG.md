@@ -1,5 +1,15 @@
 # Development Log
 
+## [2026-11-29] Release v1.21.0 — Docstring Validation Phase 2
+- **Achievement**: Added type-hint comparison, yields/assert rules, baseline, `# noqa`, property handling and `DOCSTRING` profile config.
+- **Changes**:
+    - Structured `DocstringEntry` (name/type/description) and parser updates for all three styles.
+    - `--check-types`, `--check-asserts`, `--baseline`, `--generate-baseline`, `--auto-regenerate-baseline`, `--noqa`.
+    - Stable JSON baseline and additive `baseline_ignored`/`noqa_ignored` counters.
+    - Added phase 2 tests and bumped to `1.21.0`.
+- **Quality**: 364 tests (90% coverage); `ruff` + `mypy` clean; self-analysis green with 10 LOW; Module Stability 53.8 · Maintainability 99.9 · Security 100.0.
+- **Release**: `v1.21.0` tag + GitHub release + PyPI pipeline.
+
 ## [2026-11-29] Release v1.20.0 — Native Docstring Validation
 - **Achievement**: Added `docs validate` with native Google/NumPy/Sphinx parsing and structural Args/Returns/Raises checks.
 - **Changes**:
