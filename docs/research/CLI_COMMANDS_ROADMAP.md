@@ -66,24 +66,25 @@ qgis-analyzer fix --dry-run [path]      # Preview without changes
 ### 1.2 `docs validate`
 
 **Priority**: P0 | **Effort**: 2-3 days
+**Status**: fase 1 implementada en v1.20.0 (Args/Returns/Raises, estilos, JSON/strict). `--fix` fase 2.
 
 ```bash
 qgis-analyzer docs validate [path]              # Validates docstrings
 qgis-analyzer docs validate --style=google      # Enforces Google style
 qgis-analyzer docs validate --strict            # Strict mode
-qgis-analyzer docs validate --fix               # Auto-corrects format
+qgis-analyzer docs validate --fix               # Fase 2: auto-corrects format
 ```
 
 **Implementation**:
-- [ ] Create `DocsCommand` with `validate` subcommand
-- [ ] Docstring parser (Google/NumPy/Sphinx)
-- [ ] Structure validator (Args, Returns, Raises)
+- [x] Create `DocsCommand` with `validate` subcommand
+- [x] Docstring parser (Google/NumPy/Sphinx)
+- [x] Structure validator (Args, Returns, Raises)
 - [ ] Format auto-correction
-- [ ] Integration with existing `MetricsVisitor`
+- [x] Integration with existing `MetricsVisitor`
 
 **Affected Files**:
 - `src/analyzer/cli/commands/docs.py` (new)
-- `src/analyzer/validators/docstring_validator.py` (new)
+- `src/analyzer/docstrings/validator.py` (new)
 - `MetricsVisitor` extension
 
 ---

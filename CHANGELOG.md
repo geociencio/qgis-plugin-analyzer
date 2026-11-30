@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-11-29
+
+### Added
+- `qgis-analyzer docs validate [path]` validates `Args`, `Returns`/`Yields` and `Raises` against the signature and body, with Google, NumPy and Sphinx parsing (native, no new runtime dependencies).
+- `--style`, `--strict`, `--json`, `--include-private`, `--skip-short-docstrings` and `--exclude` for the new command.
+- Additive `qgis-analyzer-docs` JSON envelope (`schema_version: 1`) for CI.
+
+### Changed
+- `MetricsVisitor` now reuses the native style detector instead of a regex, fixing false `Unknown` styles for NumPy and Sphinx.
+- `docs validate` reports `DOCSTRING_*` codes independently; it does not change scoring, `project_context.json` or `RULES.md`.
+
+### Notes
+- `--fix`, baseline, `# noqa`, type-hint comparison and class attributes are deferred to later phases.
 ## [1.19.3] - 2026-11-05
 
 ### Added

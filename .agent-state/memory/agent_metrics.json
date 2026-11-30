@@ -191,6 +191,25 @@
         "medium": 0,
         "low": 10
       }
+    },
+    {
+      "date": "2026-11-29",
+      "session": "sync_metrics_auto",
+      "scores": {
+        "stability": 54.1,
+        "maintainability": 99.9,
+        "security": 100.0
+      },
+      "tests": {
+        "pass": 345,
+        "total": 345
+      },
+      "issues": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 10
+      }
     }
   ],
   "last_session": {
@@ -240,9 +259,9 @@
     }
   ],
   "summary": {
-    "test_count": 318,
-    "tests_ok": 318,
-    "quality_score_latest": 53.9,
+    "test_count": 345,
+    "tests_ok": 345,
+    "quality_score_latest": 54.1,
     "maintainability_score": 99.9,
     "security_score": 100.0,
     "total_issues": 10,
