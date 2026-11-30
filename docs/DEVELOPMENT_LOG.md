@@ -6,7 +6,7 @@
     - Normalize baseline fields with `_text()` on load; write empty strings for missing section/expected/found.
     - Added a null-section round-trip regression test and bumped to `1.21.1`.
 - **Quality**: 365 tests (90% coverage); `ruff` + `mypy` clean; self-analysis green with 10 LOW; Module Stability 53.8 · Maintainability 99.9 · Security 100.0.
-- **Release**: `v1.21.1` tag + GitHub release + PyPI pipeline.
+- **Release**: **v1.21.1 published** on GitHub and PyPI (CI `publish-pypi`) on 2026-11-30.
 
 ## [2026-11-30] Session Close — `docs_validate_phase2`
 - **Achievement**: Closed the docstring-validation phase 2 session with v1.21.0 live and a clean handover.
